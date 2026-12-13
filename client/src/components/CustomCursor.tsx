@@ -13,13 +13,26 @@ export default function CustomCursor() {
   const [location] = useLocation();
   const [mousePosition, setMousePosition] = useState(() => ({ ...lastClientPointer }));
   const [isHovering, setIsHovering] = useState(false);
+  const [hasFinePointer, setHasFinePointer] = useState(false);
 
   const path = pathnameOnly(location);
   const active =
     path === "/" || path === "/projects" || path === "/hire";
 
   useEffect(() => {
-    if (!active) return;
+    const pointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const updatePointerCapability = () => setHasFinePointer(pointerQuery.matches);
+
+    updatePointerCapability();
+    pointerQuery.addEventListener("change", updatePointerCapability);
+
+    return () => {
+      pointerQuery.removeEventListener("change", updatePointerCapability);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!active || !hasFinePointer) return;
 
     setMousePosition({ ...lastClientPointer });
 
@@ -47,9 +60,9 @@ export default function CustomCursor() {
       window.removeEventListener("mousemove", updateMousePosition);
       window.removeEventListener("mouseover", handleMouseOver);
     };
-  }, [active]);
+  }, [active, hasFinePointer]);
 
-  if (!active) return null;
+  if (!active || !hasFinePointer) return null;
 
   return (
     <motion.div

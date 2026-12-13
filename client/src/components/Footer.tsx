@@ -22,11 +22,11 @@ export default function Footer() {
 
             <div className="flex gap-8">
               {[
-                { name: "Instagram", url: "https://www.instagram.com/ozedevs/" },
+                { name: "Instagram", url: "https://www.instagram.com/matien_qz/" },
                 { name: "Twitter", url: "https://x.com/Ozedevs" },
                 {
                   name: "LinkedIn",
-                  url: "https://www.linkedin.com/in/mateen-qazi-b55504400/",
+                  url: "https://www.linkedin.com/in/mateen-qazi/",
                 },
                 { name: "Github", url: "https://github.com/Streban" },
               ].map((social) => (

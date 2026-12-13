@@ -16,6 +16,11 @@ import project15 from "../assets/Screenshot 2026-04-03 001039.webp";
 import project16 from "../assets/Screenshot 2026-04-03 002437.webp";
 import project17 from "../assets/papichat.webp";
 import project18 from "../assets/castlr.webp";
+import astrology from "../assets/astrology.png";
+import lisa from "../assets/lisa.png";
+import podcast from "../assets/podcast.png";
+import praxis from "../assets/praix.png";
+import superbuild from "../assets/superbuild.png";
 
 export type Project = {
   id: string;
@@ -26,9 +31,65 @@ export type Project = {
   imageFit?: "contain" | "cover";
   year: string;
   description: string;
+  url?: string;
 };
 
 export const allProjects: Project[] = [
+  {
+    id: "22",
+    title: "Praxis AI Media",
+    subtitle: "A new way to explore books",
+    category: "AI & Publishing",
+    image: praxis,
+    year: "2025",
+    description:
+      "An interactive reading experience that helps readers ask questions, explore ideas, and discover what a book means to them.",
+    url: "https://www.praxisaimedia.com/landing-two",
+  },
+  {
+    id: "21",
+    title: "Accessible Astrology",
+    subtitle: "Personalized astrology, made approachable",
+    category: "AI & Wellness",
+    image: astrology,
+    year: "2025",
+    description:
+      "An approachable astrology experience that helps people explore their birth charts and notice personal patterns.",
+    url: "https://astrology-ai.businessevolutionai.com/",
+  },
+  {
+    id: "23",
+    title: "Podcast OS",
+    subtitle: "Every episode, all in one place",
+    category: "Podcast Platform",
+    image: podcast,
+    year: "2025",
+    description:
+      "A central workspace for podcast teams to manage guests, drafts, host approvals, and publishing.",
+    url: "https://podcast-os.businessevolutionai.com/",
+  },
+  {
+    id: "24",
+    title: "Superbuilt",
+    subtitle: "Your expertise, now a coworker",
+    category: "Artificial Intelligence",
+    image: superbuild,
+    year: "2025",
+    description:
+      "An AI coworker that helps turn your expertise into a digital counterpart for your business.",
+    url: "https://www.superbuilt.ai/",
+  },
+  {
+    id: "25",
+    title: "Lisa Nichols",
+    subtitle: "The year of new possibilities",
+    category: "Personal Brand",
+    image: lisa,
+    year: "2025",
+    description:
+      "A bold, editorial digital experience inviting visitors to begin a new chapter with Lisa Nichols.",
+    url: "https://lisa-nichols.businessevolutionai.com/",
+  },
   {
     id: "01",
     title: "LUMINA",
@@ -215,4 +276,4 @@ export const allProjects: Project[] = [
   },
 ];
 
-export const homeFeaturedProjects: Project[] = [allProjects[0], allProjects[2]];
+export const homeFeaturedProjects: Project[] = allProjects.slice(0, 5);

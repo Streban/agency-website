@@ -192,14 +192,30 @@ export default function Projects() {
                     {project.description}
                   </p>
 
-                  <button className="w-fit flex items-center gap-4 text-white text-lg font-medium group/btn">
-                    <span className="border-b border-white/30 pb-1 group-hover/btn:border-white transition-colors">
-                      View Case Study
-                    </span>
-                    <div className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center transform -rotate-45 group-hover/btn:rotate-0 transition-transform duration-300">
-                      <ArrowUpRight size={20} />
-                    </div>
-                  </button>
+                  {project.url ? (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-fit flex items-center gap-4 text-white text-lg font-medium group/btn"
+                    >
+                      <span className="border-b border-white/30 pb-1 group-hover/btn:border-white transition-colors">
+                        Visit website
+                      </span>
+                      <div className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center transform -rotate-45 group-hover/btn:rotate-0 transition-transform duration-300">
+                        <ArrowUpRight size={20} />
+                      </div>
+                    </a>
+                  ) : (
+                    <button className="w-fit flex items-center gap-4 text-white text-lg font-medium group/btn">
+                      <span className="border-b border-white/30 pb-1 group-hover/btn:border-white transition-colors">
+                        View Case Study
+                      </span>
+                      <div className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center transform -rotate-45 group-hover/btn:rotate-0 transition-transform duration-300">
+                        <ArrowUpRight size={20} />
+                      </div>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

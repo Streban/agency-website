@@ -95,17 +95,33 @@ export default function AllProjects() {
                 <p className="text-sm md:text-base text-white/45 leading-relaxed mb-6 flex-1 line-clamp-4">
                   {project.description}
                 </p>
-                <button
-                  type="button"
-                  className="w-fit flex items-center gap-3 text-white text-sm md:text-base font-medium pointer-events-none mt-auto"
-                >
-                  <span className="border-b border-white/30 pb-1">
-                    View case study
-                  </span>
-                  <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white text-black flex items-center justify-center shrink-0">
-                    <ArrowUpRight size={18} className="md:w-5 md:h-5" />
-                  </div>
-                </button>
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-fit flex items-center gap-3 text-white text-sm md:text-base font-medium mt-auto"
+                  >
+                    <span className="border-b border-white/30 pb-1">
+                      Visit website
+                    </span>
+                    <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white text-black flex items-center justify-center shrink-0">
+                      <ArrowUpRight size={18} className="md:w-5 md:h-5" />
+                    </div>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="w-fit flex items-center gap-3 text-white text-sm md:text-base font-medium pointer-events-none mt-auto"
+                  >
+                    <span className="border-b border-white/30 pb-1">
+                      View case study
+                    </span>
+                    <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white text-black flex items-center justify-center shrink-0">
+                      <ArrowUpRight size={18} className="md:w-5 md:h-5" />
+                    </div>
+                  </button>
+                )}
               </div>
             </motion.li>
           ))}
